@@ -70,7 +70,9 @@ class CheckphishConnector(BaseConnector):
         if response.status_code == 200 or response.status_code == 204:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        error_msg = f"Status code: {response.status_code}. Empty response and no information in the header"
+        error_msg = (
+            f"Status code: {response.status_code}. Empty response and no information in the header"
+        )
         return RetVal(
             action_result.set_status(phantom.APP_ERROR, error_msg),
             None,
@@ -119,7 +121,9 @@ class CheckphishConnector(BaseConnector):
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -338,7 +342,11 @@ def main():
             print("Accessing the Login page")
             r = requests.get(login_url, timeout=60)
             csrftoken = r.cookies["csrftoken"]
-            data = {"username": args.username, "password": args.password, "csrfmiddlewaretoken": csrftoken}
+            data = {
+                "username": args.username,
+                "password": args.password,
+                "csrfmiddlewaretoken": csrftoken,
+            }
             headers = {"Cookie": f"csrftoken={csrftoken}", "Referer": login_url}
 
             print("Logging into Platform to get the session id")

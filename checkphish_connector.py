@@ -25,7 +25,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Constants imports
-from checkphish_consts import *
+import checkphish_consts as consts
 
 
 class RetVal(tuple):
@@ -52,8 +52,8 @@ class CheckphishConnector(BaseConnector):
         :return: error message
         """
 
-        error_code = CHECKPHISH_ERR_CODE_MSG
-        error_msg = CHECKPHISH_ERR_MSG_UNAVAILABLE
+        error_code = consts.CHECKPHISH_ERR_CODE_MSG
+        error_msg = consts.CHECKPHISH_ERR_MSG_UNAVAILABLE
         try:
             if e.args:
                 if len(e.args) > 1:
@@ -203,7 +203,7 @@ class CheckphishConnector(BaseConnector):
         self.save_progress(f"Submitting URL: {url}")
 
         ret_val, response = self._make_rest_call(
-            CHECKPHISH_DETONATE_URL_ENDPOINT,
+            consts.CHECKPHISH_DETONATE_URL_ENDPOINT,
             action_result,
             method="post",
             params=None,
@@ -228,7 +228,7 @@ class CheckphishConnector(BaseConnector):
         payload = {"apiKey": self._api_key, "jobID": job_id, "insights": True}
 
         ret_val, response = self._make_rest_call(
-            CHECKPHISH_CHECK_STATUS_ENDPOINT,
+            consts.CHECKPHISH_CHECK_STATUS_ENDPOINT,
             action_result,
             method="post",
             params=None,
@@ -262,7 +262,7 @@ class CheckphishConnector(BaseConnector):
         }
 
         ret_val, response = self._make_rest_call(
-            CHECKPHISH_DETONATE_URL_ENDPOINT,
+            consts.CHECKPHISH_DETONATE_URL_ENDPOINT,
             action_result,
             method="post",
             params=None,
@@ -306,7 +306,7 @@ class CheckphishConnector(BaseConnector):
         if not isinstance(self._state, dict):
             self.debug_print("Resetting the state file with the default format")
             self._state = {"app_version": self.get_app_json().get("app_version")}
-            return self.set_status(phantom.APP_ERROR, CHECKPHISH_STATE_FILE_CORRUPT_ERR)
+            return self.set_status(phantom.APP_ERROR, consts.CHECKPHISH_STATE_FILE_CORRUPT_ERR)
 
         config = self.get_config()
 

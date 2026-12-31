@@ -7,7 +7,7 @@
     "logo": "logo_checkphish.svg",
     "logo_dark": "logo_checkphish_dark.svg",
     "product_name": "Checkphish",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "license": "Copyright (c) 2021-2026 Splunk Inc.",
@@ -15,7 +15,7 @@
     "utctime_updated": "2026-08-04T00:09:19.818546Z",
     "package_name": "phantom_checkphish",
     "main_module": "checkphish_connector.py",
-    "min_phantom_version": "5.0.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "api_url": {

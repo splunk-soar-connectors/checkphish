@@ -1,4 +1,4 @@
-# File: checkphish_consts.py
+# This source file is checkphish_consts.py.
 #
 # Copyright (c) 2021-2026 Splunk Inc.
 #
